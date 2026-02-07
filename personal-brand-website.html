@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joel Vodila | Organizational Change Leader & Digital Transformation Strategist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a365d;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #1e40af 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, transparent 49%, rgba(255,255,255,0.05) 49%, rgba(255,255,255,0.05) 51%, transparent 51%),
+                linear-gradient(90deg, transparent 49%, rgba(255,255,255,0.05) 49%, rgba(255,255,255,0.05) 51%, transparent 51%);
+            background-size: 80px 80px;
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .credentials {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .credential-badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1a365d;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1a365d;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #1a365d;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .research-highlight {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .research-highlight h3 {
+            color: #1a365d;
+            margin-bottom: 1rem;
+        }
+
+        /* Expertise Section */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .expertise-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .expertise-card h3 {
+            color: #1a365d;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .expertise-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .expertise-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .expertise-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+        }
+
+        /* Experience Timeline */
+        .experience {
+            background: #f8f9fa;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #2563eb;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 3px solid #f8f9fa;
+        }
+
+        .timeline-item h3 {
+            color: #1a365d;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .company {
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .period {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-item li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #1e40af 100%);
+            color: white;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+
+        .contact-link:hover {
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            nav .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Joel Vodila</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Transforming Strategy<br>Into Measurable Results</h1>
+            <p class="subtitle">Scholar-Practitioner | Organizational Change Leader | Digital Transformation Strategist</p>
+            <p class="description">
+                With 18 years driving technology-enabled transformation across higher education, financial services, and technology sectors, I bridge the gap between executive vision and operational reality.
+            </p>
+            <div class="credentials">
+                <span class="credential-badge">DBA - Organizational Behavior</span>
+                <span class="credential-badge">PMP Certified</span>
+                <span class="credential-badge">ITIL 4 Foundation</span>
+                <span class="credential-badge">Remote Work Expert</span>
+            </div>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Let's Connect</a>
+                <a href="#experience" class="btn btn-secondary">View Experience</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        I'm a scholar-practitioner who translates organizational strategy into measurable transformation. My approach combines doctoral-level research in organizational behavior with hands-on experience building and scaling distributed teams, redesigning service delivery models, and driving strategic change in ambiguous environments.
+                    </p>
+                    <p>
+                        What makes my work different is the intersection of rigorous academic research and practical implementation. I don't just theorize about transformation—I've led it across three different sectors, navigating organizational complexity and delivering results even in the most challenging circumstances.
+                    </p>
+                    <p>
+                        Whether building remote work models before the pandemic normalized them, architecting customer service platforms that transform business operations, or maintaining strategic continuity through six leadership transitions, I thrive where strategic thinking matters more than tactical execution.
+                    </p>
+                </div>
+                <div class="research-highlight">
+                    <h3>Research Focus</h3>
+                    <p><strong>Doctoral Dissertation:</strong></p>
+                    <p>"Principal-Agent Theory and Its Differential Impact on Collocated vs. Remote Worker Performance"</p>
+                    <p style="margin-top: 1rem;">
+                        My research examines how organizational structure and monitoring systems affect distributed team performance differently than traditional collocated teams. This work directly informs how I design work models, optimize team performance, and help organizations navigate hybrid work transformation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="expertise">
+        <div class="container">
+            <h2>Core Expertise</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>Strategic Leadership</h3>
+                    <ul>
+                        <li>Organizational Change Management</li>
+                        <li>Digital Transformation Strategy</li>
+                        <li>Strategic Planning & Roadmaps</li>
+                        <li>Executive Advisory</li>
+                        <li>Stakeholder Engagement</li>
+                    </ul>
+                </div>
+                <div class="expertise-card">
+                    <h3>Distributed Work Models</h3>
+                    <ul>
+                        <li>Remote/Hybrid Work Design</li>
+                        <li>Distributed Team Performance</li>
+                        <li>Future of Work Strategy</li>
+                        <li>Cross-Functional Collaboration</li>
+                        <li>Matrix Management</li>
+                    </ul>
+                </div>
+                <div class="expertise-card">
+                    <h3>Customer Experience</h3>
+                    <ul>
+                        <li>Customer Success Strategy</li>
+                        <li>Service Model Innovation</li>
+                        <li>Consultative Engagement</li>
+                        <li>Client Retention Strategy</li>
+                        <li>Experience Design</li>
+                    </ul>
+                </div>
+                <div class="expertise-card">
+                    <h3>Business Acumen</h3>
+                    <ul>
+                        <li>Budget Strategy</li>
+                        <li>KPI Framework Design</li>
+                        <li>Portfolio Governance</li>
+                        <li>ROI Analysis</li>
+                        <li>Data-Driven Decision Making</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Director of Client Technology Services</h3>
+                    <div class="company">Dartmouth College</div>
+                    <div class="period">December 2023 - Present | Hanover, NH</div>
+                    <ul>
+                        <li>Maintained strategic continuity through six leadership transitions in two years while ensuring zero disruption to institutional technology services</li>
+                        <li>Designed and launched walk-in IT support center, fundamentally shifting service delivery model from reactive to proactive consultative engagement</li>
+                        <li>Led department through 15% staff reduction while maintaining service levels through strategic workforce redesign and process optimization</li>
+                        <li>Partnered with ITC executive leadership to design proactive consultation models and standardize enterprise KPIs for C-suite reporting</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Assistant Vice President, Implementation Manager</h3>
+                    <div class="company">PNC Bank</div>
+                    <div class="period">April 2022 - November 2023 | Pittsburgh, PA (Remote)</div>
+                    <ul>
+                        <li>Architected customer service delivery platform on Azure/M365, transforming manual workflows into scalable digital experience</li>
+                        <li>Designed automated KPI reporting framework using Power BI, eliminating 24+ monthly manager hours and enabling real-time strategic decisions</li>
+                        <li>Appointed to Treasury Management Leadership Committee; led diversity and inclusion transformation initiatives</li>
+                        <li>Mentored cross-functional teams through platform migrations and process redesigns across technology, operations, and client-facing teams</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Director of Remote Operations</h3>
+                    <div class="company">CCL Technologies</div>
+                    <div class="period">August 2009 - April 2022 | Pittsburgh, PA</div>
+                    <ul>
+                        <li>Selected by CEO to design remote support department; transformed it into primary client acquisition differentiator contributing $500K+ in contract growth</li>
+                        <li>Built remote operations from zero to handling 75% of technical ticket volume—proving distributed service delivery viability years before pandemic</li>
+                        <li>Collaborated directly with CEO on multi-year technology roadmaps; delivered major programs on scope, schedule, and budget</li>
+                        <li>Applied doctoral research on distributed work models to optimize team performance, retention, and productivity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Let's Connect</h2>
+                <p>
+                    I'm interested in organizations tackling complex transformation challenges—whether that's Customer Success strategy, Digital Transformation leadership, or organizational change initiatives that require bridging executive vision and operational reality.
+                </p>
+                <p>
+                    If you're driving meaningful organizational change and need someone who can translate strategy into results, I'd love to hear from you.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:vodilaj@gmail.com" class="contact-link">
+                        📧 vodilaj@gmail.com
+                    </a>
+                    <a href="tel:724-516-7502" class="contact-link">
+                        📱 724-516-7502
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link">
+                        💼 LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Joel Vodila. All rights reserved.</p>
+    </footer>
+</body>
+</html>
